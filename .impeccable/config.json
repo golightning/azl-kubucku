@@ -2,40 +2,6 @@
   "detector": {
     "ignoreRules": [],
     "ignoreFiles": [],
-    "ignoreValues": [
-      {
-        "rule": "overused-font",
-        "value": "*",
-        "files": [
-          "3d/qc1/style.css"
-        ],
-        "createdAt": "2026-12-09T13:38:25.614Z",
-        "reason": "Teardown build bundles only Inter/JetBrains Mono into the standalone 3D page; the font is inherited from that kit"
-      },
-      {
-        "rule": "undersized-ui-text",
-        "value": "*",
-        "files": [
-          "design-preview/d-halle.html"
-        ],
-        "createdAt": "2026-12-09T20:19:15.813Z"
-      },
-      {
-        "rule": "cramped-padding",
-        "value": "*",
-        "files": [
-          "design-preview/d-halle.html"
-        ],
-        "createdAt": "2026-12-09T20:19:15.837Z"
-      },
-      {
-        "rule": "dark-glow",
-        "value": "*",
-        "files": [
-          "design-preview/d-halle.html"
-        ],
-        "createdAt": "2026-12-09T20:19:15.858Z"
-      }
-    ]
+    "ignoreValues": []
   }
 }

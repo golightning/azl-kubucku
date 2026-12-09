@@ -1,5 +1,5 @@
 // UL QC 1 als Schaustück: das Auto fährt über die Nachtstraße, die Kamera kreist langsam von selbst. Nicht steuerbar.
-// Szene aus 3d/qc1/main.js übernommen, ohne Bedienung, Tacho und Prüfmodus. Das Auto selbst kommt unverändert aus 3d/qc1/auto.js.
+// Nachtfahrt-Szene ohne Bedienung, Tacho und Prüfmodus. Das Auto selbst kommt unverändert aus 3d/qc1/auto.js.
 import * as THREE from 'three'
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js'
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js'
