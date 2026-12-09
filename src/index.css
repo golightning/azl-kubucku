@@ -12,7 +12,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(-
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 a { color: inherit; }
 img { display: block; max-width: 100%; }
-h1, h2, h3 { margin: 0; font-weight: 850; font-stretch: 112%; text-transform: uppercase; line-height: .95; letter-spacing: -.01em; text-wrap: balance; }
+h1, h2, h3 { margin: 0; font-weight: 850; font-stretch: 112%; text-transform: uppercase; line-height: .95; letter-spacing: -.01em; text-wrap: balance; hyphens: auto; overflow-wrap: break-word; }
 p { margin: 0; }
 section { padding: clamp(80px, 10vw, 136px) 0; }
 

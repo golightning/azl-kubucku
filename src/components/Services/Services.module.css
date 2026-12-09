@@ -17,3 +17,4 @@
 .brandsRow { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 52px; }
 .brandsRow p { color: var(--mute); font-size: 14px; }
 .brandsRow b { font-weight: 850; font-stretch: 118%; font-size: clamp(24px, 2.6vw, 34px); text-transform: uppercase; color: #d8d7dc; }
+@media (max-width: 719px) { .brandsRow { gap: 8px 32px; } .brandsRow p { flex-basis: 100%; } .brandsRow b + p { margin-top: 18px; } }

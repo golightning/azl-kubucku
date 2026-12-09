@@ -1,11 +1,14 @@
-.hero { position: relative; min-height: 100svh; display: grid; align-items: end; padding: 110px 0 clamp(36px, 5vw, 64px); overflow: hidden; }
-.hero > :global(.wrap) { position: relative; }
-.fig { position: absolute; inset: 0 0 auto; height: 64svh; margin: 0; }
-.fig img { width: 100%; height: 100%; object-fit: cover; object-position: 28% 50%; }
+/* Mobil: Foto als eigener Block unter dem Header, damit Schild und Porsche nicht hinter Header und Text liegen */
+.hero { position: relative; padding: var(--header-h) 0 clamp(36px, 5vw, 64px); overflow: hidden; }
+.hero > :global(.wrap) { position: relative; margin-top: -20px; }
+.fig { position: relative; aspect-ratio: 1; max-height: 64svh; margin: 0; }
+.fig img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 75%; }
 /* Verlauf 2 px über die Bildkante, sonst scheint bei krummen Pixelwerten eine Spalte Foto durch */
-.fig::after { content: ""; position: absolute; inset: 0 0 0 -2px; background: linear-gradient(0deg, var(--bg) 2%, #0a0a0b99 30%, transparent 60%); }
+.fig::after { content: ""; position: absolute; inset: 0 0 0 -2px; background: linear-gradient(0deg, var(--bg) 1%, transparent 28%); }
 @media (min-width: 960px) {
-  .fig { inset: 0 0 0 46%; height: auto; }
+  .hero { min-height: 100svh; display: grid; align-items: end; padding-top: 110px; }
+  .hero > :global(.wrap) { margin-top: 0; }
+  .fig { position: absolute; inset: 0 0 0 46%; aspect-ratio: auto; max-height: none; }
   .fig img { object-position: 72% 50%; } /* Porsche samt Vorderrad im Bild */
   .fig::after { background: linear-gradient(90deg, var(--bg) 3%, #0a0a0b99 30%, transparent 60%), linear-gradient(0deg, var(--bg), transparent 12%); }
 }
