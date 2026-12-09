@@ -2,7 +2,7 @@
 
 ## Why
 
-Automobile AZL Kubukcu und CK Performance brauchen eine Website, über die Durchreisende an der A8 die Werkstatt sofort anrufen oder anfahren können und die gleichzeitig das Tuning unter eigener Marke zeigt. Der Kunde hat Entwurf D „Halle“ freigegeben. Dieser Change hält den umgesetzten und geprüften Stand nachträglich fest.
+Automobile AZL Kubukcu und CK Performance brauchen eine Website, über die Durchreisende an der A8 die Werkstatt sofort anrufen oder anfahren können und die gleichzeitig das Tuning unter eigener Marke zeigt. Entwurf D „Halle“ ist intern als Designrichtung freigegeben; die Freigabe durch den Inhaber steht noch aus und wird hier ergänzt, sobald sie vorliegt. Dieser Change hält den umgesetzten und intern geprüften Stand nachträglich fest.
 
 ## What Changes
 

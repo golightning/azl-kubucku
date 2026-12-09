@@ -29,6 +29,7 @@
 
 ## 6. Vor dem Livegang (offen, braucht den Inhaber)
 
+- [ ] 6.0 Freigabe von Entwurf D und den Inhalten durch den Inhaber einholen und im Proposal vermerken
 - [ ] 6.1 Scharfes Original des Hallenfotos und ein hochformattaugliches Foto des QC 1 einsetzen und bei 390 und 1440 px prüfen
 - [ ] 6.2 Zwei bis drei echte Projekte mit kurzem Umbautext in „Aus der Halle“ einsetzen und im Browser prüfen
 - [ ] 6.3 WhatsApp-Nummer eintragen und prüfen, dass Einstieg und Tuning-Karte auf WhatsApp umschalten

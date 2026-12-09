@@ -25,11 +25,11 @@ Die 3D-Szene MUST erst geladen werden, wenn sich der Abschnitt bis auf etwa 300 
 - **THEN** wird die 3D-Bibliothek nicht geladen
 
 ### Requirement: Rendern nur bei Sichtbarkeit
-Die laufende Animation MUST pausieren, sobald kein Teil des Abschnitts mehr sichtbar ist, und MUST beim Zurückscrollen wieder anlaufen.
+Die laufende Animation MUST pausieren, sobald kein Teil des Abschnitts mehr sichtbar ist, und MUST beim Zurückscrollen wieder anlaufen. Einzelne Bilder beim Initialisieren oder nach einer Größenänderung sind auch außerhalb erlaubt.
 
 #### Scenario: Abschnitt außerhalb
-- **WHEN** der Abschnitt 150 px außerhalb des Bildschirms liegt
-- **THEN** werden keine neuen Bilder der Szene gezeichnet
+- **WHEN** die Animation läuft und der Abschnitt danach 150 px außerhalb des Bildschirms liegt, ohne dass sich die Fenstergröße ändert
+- **THEN** zeichnet die Szene keine fortlaufenden Bilder mehr
 
 #### Scenario: Zurückscrollen
 - **WHEN** der Abschnitt wieder sichtbar wird

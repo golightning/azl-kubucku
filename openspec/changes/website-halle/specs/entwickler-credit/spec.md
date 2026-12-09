@@ -21,8 +21,16 @@ Auf dem Handy MUST der Credit oberhalb der festen Anrufleiste liegen und antippb
 - **THEN** ist der Credit vollständig über der Leiste „Jetzt anrufen“ sichtbar
 
 ### Requirement: Effekt passend zum Gerät
-Auf Geräten mit Maus MUST der Credit einen Blitzeffekt zum Mauszeiger zeigen, auf Touch-Geräten einen einmaligen Blitz beim Hineinscrollen. Bei reduzierter Bewegung MUST der Effekt entfallen.
+Auf Geräten mit Maus MUST der Credit Lichtbögen zum Mauszeiger zeigen. Auf Touch-Geräten MUST ein Blitz einschlagen, sobald mindestens 80 % des Credits sichtbar sind, und MUST sich alle 3 bis 6 Sekunden wiederholen, solange das so bleibt. Bei reduzierter Bewegung MUST der Effekt entfallen.
 
-#### Scenario: Touch-Gerät
-- **WHEN** der Credit auf einem Touch-Gerät in den sichtbaren Bereich scrollt
-- **THEN** schlägt einmal ein Blitz ein
+#### Scenario: Touch-Gerät, Credit im Bild
+- **WHEN** der Credit auf einem Touch-Gerät zu mindestens 80 % in den sichtbaren Bereich scrollt
+- **THEN** schlägt sofort ein Blitz ein und wiederholt sich alle 3 bis 6 Sekunden
+
+#### Scenario: Touch-Gerät, Credit verlässt das Bild
+- **WHEN** weniger als 80 % des Credits sichtbar sind
+- **THEN** schlagen keine weiteren Blitze ein
+
+#### Scenario: Bewegung reduziert
+- **WHEN** das System prefers-reduced-motion meldet
+- **THEN** zeigt der Credit keinen Blitz- oder Lichtbogeneffekt
