@@ -28,4 +28,4 @@ Automobile AZL Kubukcu und CK Performance brauchen eine Website, über die Durch
 
 - Neue React-App (Vite, TypeScript, CSS Modules, react-router) im Projektroot, Deployment auf Vercel mit strikter CSP.
 - Abhängigkeit three.js für die 3D-Szene, nur nachgeladen. Das Automodell kommt unverändert aus `3d/qc1/`.
-- Platzhalter bis zur Kundenfreigabe: Fotos, WhatsApp-Nummer, Logo als SVG, Domain, USt-IdNr. und Handwerkskammer.
+- Platzhalter bis zur Kundenfreigabe: hochformattaugliches Foto des QC 1, WhatsApp-Nummer, Logo als SVG, Domain, USt-IdNr. und Handwerkskammer.

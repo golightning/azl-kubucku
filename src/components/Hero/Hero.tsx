@@ -10,7 +10,6 @@ export default function Hero() {
   return (
     <section className={s.hero}>
       <figure className={s.fig}>
-        {/* shortcut: 640-px-Vorschaubild als Platzhalter, Original in hoher Auflösung vom Inhaber einsetzen */}
         <img src={photo} alt="Schwarzer Porsche 911 vor der Halle von CK Performance bei Nacht, das Leuchtschild ist an" fetchPriority="high" />
       </figure>
       <div className="wrap">

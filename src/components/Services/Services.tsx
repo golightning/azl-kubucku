@@ -1,6 +1,7 @@
 import Reveal from '../Reveal'
 import Sign from '../Sign/Sign'
-import { Car } from '../Icons'
+import werkstattPic from '../../assets/ig/cayenne-buehne.jpg'
+import tuningPic from '../../assets/ig/vw-t6.jpg'
 import { CallBtn } from '../Cta'
 import { MAIL, WA } from '../../data/contact'
 import s from './Services.module.css'
@@ -16,7 +17,7 @@ export default function Services() {
           <Reveal><h2 className="h2">Zwei Türen, eine Halle</h2><p className="lede">Vater und Sohn, ein Betrieb: vorne wird repariert, hinten wird gebaut.</p></Reveal>
           <div className={s.doors}>
             <Reveal className={s.door}>
-              <div className={s.pic}><Car /><span>Foto Werkstatt folgt</span></div>
+              <img className={s.pic} src={werkstattPic} alt="Porsche Cayenne S auf der Hebebühne in der Halle" width={1080} height={810} loading="lazy" decoding="async" />
               <div className={s.body}>
                 <span className={s.pill}>AZL Kubukcu · Werkstatt</span>
                 <h3>Werkstatt an der A8</h3>
@@ -26,7 +27,7 @@ export default function Services() {
               </div>
             </Reveal>
             <Reveal className={s.door} id="tuning">
-              <div className={s.pic}><Car /><span>Foto Tuning folgt</span></div>
+              <img className={s.pic} src={tuningPic} alt="Tiefergelegter VW T6 mit CK-Performance-Schriftzug vor der Halle" width={1080} height={810} loading="lazy" decoding="async" />
               <div className={s.body}>
                 <Sign label="CK Performance" className={s.tag} />
                 <h3>Fahrwerk, Software, Optik</h3>

@@ -119,7 +119,9 @@ export async function startQc1(canvas: HTMLCanvasElement, accent: string, still:
   // Kamera kreist um das Auto; Hochformat: weiter weg, damit das ganze Auto ins Bild passt
   const camera = new THREE.PerspectiveCamera(32, 1, 0.05, 400)
   const TGT = new THREE.Vector3(0, 0.55, 0.15), RADIUS = 6.2
-  let ang = Math.atan2(-3.9, 4.85), far = 1
+  // Kamera pendelt nur vor dem Auto: 0 = genau von vorn, hier zwischen etwa 10° und 37° seitlich
+  const BASE = -0.41, SWING = 0.24
+  let ang = BASE, swingT = 0, far = 1
 
   const composer = new EffectComposer(renderer)
   composer.addPass(new RenderPass(scene, camera))
@@ -160,7 +162,8 @@ export async function startQc1(canvas: HTMLCanvasElement, accent: string, still:
   const loop = (t: number) => {
     const dt = last ? Math.min((t - last) / 1000, 0.05) : 0
     last = t
-    ang += dt * 0.09
+    swingT += dt
+    ang = BASE + SWING * Math.sin(swingT * 0.22)
     draw(dt)
     raf = requestAnimationFrame(loop)
   }

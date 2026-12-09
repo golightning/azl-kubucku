@@ -6,6 +6,7 @@
 .fig::after { content: ""; position: absolute; inset: 0 0 0 -2px; background: linear-gradient(0deg, var(--bg) 2%, #0a0a0b99 30%, transparent 60%); }
 @media (min-width: 960px) {
   .fig { inset: 0 0 0 46%; height: auto; }
+  .fig img { object-position: 72% 50%; } /* Porsche samt Vorderrad im Bild */
   .fig::after { background: linear-gradient(90deg, var(--bg) 3%, #0a0a0b99 30%, transparent 60%), linear-gradient(0deg, var(--bg), transparent 12%); }
 }
 .status { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; color: var(--mute); }
