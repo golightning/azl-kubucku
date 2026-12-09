@@ -1,5 +1,7 @@
 .top { position: fixed; inset: 0 0 auto; z-index: 20; border-bottom: 1px solid transparent; transition: background .3s, border-color .3s; }
 .solid { background: #0a0a0bf0; border-color: var(--line); backdrop-filter: blur(8px); }
+/* Mobil liegt das Foto unter dem Header, ein Wechsel transparent → deckend würde nur flackern */
+@media (max-width: 959px) { .top { background: #0a0a0b; border-color: var(--line); backdrop-filter: none; transition: none; } }
 .row { display: flex; align-items: center; gap: 16px; height: var(--header-h); }
 .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
 .brand > span:last-child { font-weight: 700; font-size: 15px; line-height: 1.2; white-space: nowrap; }
