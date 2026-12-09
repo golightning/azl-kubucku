@@ -1,0 +1,18 @@
+.hero { position: relative; min-height: 100svh; display: grid; align-items: end; padding: 110px 0 clamp(36px, 5vw, 64px); overflow: hidden; }
+.hero > :global(.wrap) { position: relative; }
+.fig { position: absolute; inset: 0 0 auto; height: 64svh; margin: 0; }
+.fig img { width: 100%; height: 100%; object-fit: cover; object-position: 28% 50%; }
+/* Verlauf 2 px über die Bildkante, sonst scheint bei krummen Pixelwerten eine Spalte Foto durch */
+.fig::after { content: ""; position: absolute; inset: 0 0 0 -2px; background: linear-gradient(0deg, var(--bg) 2%, #0a0a0b99 30%, transparent 60%); }
+@media (min-width: 960px) {
+  .fig { inset: 0 0 0 46%; height: auto; }
+  .fig::after { background: linear-gradient(90deg, var(--bg) 3%, #0a0a0b99 30%, transparent 60%), linear-gradient(0deg, var(--bg), transparent 12%); }
+}
+.status { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; color: var(--mute); }
+.status::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--open); }
+.closed::before { background: var(--shut); }
+.h1 { font-size: clamp(38px, 10.4vw, 100px); margin: 18px 0 24px; max-width: 11ch; }
+.h1 em { font-style: normal; color: var(--accent); }
+.p { max-width: 46ch; color: #cfced3; font-size: clamp(17px, 1.4vw, 19px); margin-bottom: 30px; }
+.facts { display: flex; flex-wrap: wrap; gap: 10px 36px; margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 15px; color: var(--mute); }
+.facts b { color: var(--ink); }

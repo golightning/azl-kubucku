@@ -1,0 +1,14 @@
+.show { position: relative; min-height: min(86svh, 820px); display: grid; align-items: end; padding: 0; overflow: hidden; border-block: 1px solid var(--line); }
+.poster, .cv { position: absolute; inset: 0; width: 100%; height: 100%; }
+.poster { object-fit: cover; object-position: 30% 60%; opacity: .35; transition: opacity .8s; }
+.cv { opacity: 0; transition: opacity 1.2s var(--ease); pointer-events: none; }
+.show[data-state="ready"] .cv { opacity: 1; }
+.show[data-state="ready"] .poster { opacity: 0; }
+.show[data-state="failed"] .poster { opacity: .8; }
+/* Text unten links, ein Verlauf hält ihn lesbar über dem Bild */
+.show::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, var(--bg) 0%, #0a0a0bb3 22%, transparent 48%); }
+.text { position: relative; z-index: 1; padding: 0 0 clamp(40px, 6vw, 72px); }
+.kicker { font-weight: 700; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+.text .p { max-width: 44ch; color: #cfced3; margin: -12px 0 20px; font-size: 18px; }
+.link { font-weight: 600; color: var(--accent); text-underline-offset: 6px; }
+.note { position: absolute; z-index: 1; right: 16px; top: 16px; font-size: 12px; color: var(--mute); background: #000a; border-radius: 6px; padding: 5px 9px; }

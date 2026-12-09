@@ -1,0 +1,12 @@
+.page { padding: calc(var(--header-h) + 48px) 0 clamp(64px, 8vw, 120px); }
+.back { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 24px; font-size: 15px; color: var(--mute); text-decoration: none; transition: color .2s; }
+.back:hover { color: var(--ink); }
+.title { font-size: clamp(40px, 7vw, 96px); margin-bottom: 48px; padding-bottom: 28px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.body { max-width: 68ch; }
+.body section { padding: 0; margin-bottom: 40px; }
+.body h2 { font-size: 24px; font-stretch: 105%; margin-bottom: 12px; }
+.body h3 { font-size: 15px; font-weight: 700; letter-spacing: .06em; margin: 20px 0 8px; }
+.body p { color: var(--mute); line-height: 1.7; }
+.body p + p { margin-top: 12px; }
+.body a { color: var(--accent); }
+.open { color: var(--shut); font-weight: 600; }

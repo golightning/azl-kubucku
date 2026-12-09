@@ -1,0 +1,12 @@
+.site { padding: 40px 0; color: var(--mute); font-size: 15px; border-top: 1px solid var(--line); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 32px; justify-content: space-between; }
+.sign { color: var(--mute); }
+.row a { text-decoration: none; }
+.row a:hover { color: var(--ink); }
+.nav { display: flex; gap: 22px; }
+.nav a { display: inline-flex; align-items: center; min-height: 44px; }
+
+.dock { position: fixed; inset: auto 12px calc(12px + env(safe-area-inset-bottom)); z-index: 30; display: grid; translate: 0 160%; transition: translate .45s var(--ease); }
+.dock :global(.btn) { width: 100%; }
+.show { translate: 0 0; }
+@media (min-width: 960px) { .dock { display: none; } }

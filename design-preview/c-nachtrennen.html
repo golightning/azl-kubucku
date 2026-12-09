@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entwurf C · Nachtrennen · AZL Kubukcu</title>
+<meta name="theme-color" content="#05060c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800;900&family=Saira:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05060c; --panel:#0c0f1d; --panel-2:#121630; --line:#232a4d; --ink:#eef2ff; --mute:#9aa3c7;
+  --cyan:#22e4ff; --pink:#ff2e93; --yellow:#ffd60a; --open:#3dffa2;
+  --sans:'Saira',system-ui,sans-serif; --cond:'Saira Condensed',sans-serif;
+  --wrap:min(1320px,100% - 32px); --ease:cubic-bezier(.16,1,.3,1);
+  --cut:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth;scrollbar-color:var(--line) var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--pink);color:#fff}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+a{color:inherit}
+.wrap{width:var(--wrap);margin-inline:auto}
+.slant{display:inline-block;transform:skewX(-10deg)}
+h1,h2,h3{font-family:var(--cond);text-transform:uppercase;margin:0;line-height:.9;font-weight:900;text-wrap:balance}
+
+.top{position:fixed;inset:0 0 auto;z-index:20;background:linear-gradient(#05060cf0,#05060c00)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:76px}
+.logo{text-decoration:none;font:900 26px/1 var(--cond);text-transform:uppercase;letter-spacing:.02em}
+.logo .slant{background:var(--pink);color:#fff;padding:3px 10px 1px;margin-left:6px;font-size:.62em;vertical-align:4px}
+.top nav{display:none;gap:30px;margin-left:auto;font:700 16px var(--cond);letter-spacing:.16em;text-transform:uppercase}
+.top nav a{text-decoration:none;color:var(--mute);transition:color .2s}.top nav a:hover{color:var(--cyan)}
+.top .btn{margin-left:auto;min-height:44px;padding:0 18px;font-size:16px}
+@media(min-width:960px){.top nav{display:flex}.top .btn{margin-left:0}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;font:800 19px/1 var(--cond);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);transition:filter .2s,translate .25s var(--ease)}
+.btn:hover{filter:brightness(1.12);translate:0 -2px}.btn:active{translate:0 0}
+.btn svg{width:19px;height:19px;flex:none}
+.btn.go{background:var(--yellow);color:#14110a}
+.btn.alt{background:var(--panel-2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+
+/* Hero mit Fahrtstreifen */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:110px 0 70px;overflow:hidden;
+  background:radial-gradient(70% 50% at 50% 100%,#2b0f4a 0,transparent 70%),radial-gradient(50% 40% at 85% 30%,#0b3550 0,transparent 70%),var(--bg)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .road{position:absolute;inset:auto -20% 0;height:46%;background:
+  repeating-linear-gradient(90deg,transparent 0 78px,#22e4ff22 78px 80px),
+  repeating-linear-gradient(0deg,transparent 0 58px,#ff2e9322 58px 60px);transform:perspective(380px) rotateX(62deg);transform-origin:bottom;mask:linear-gradient(transparent,#000 60%)}
+.hero .wrap{position:relative;display:grid;gap:40px;align-items:center}
+@media(min-width:1000px){.hero .wrap{grid-template-columns:1.25fr 1fr}}
+.tagline{display:flex;flex-wrap:wrap;gap:10px;font:700 15px var(--cond);letter-spacing:.2em;text-transform:uppercase;color:var(--cyan)}
+.tagline span+span::before{content:"";display:inline-block;width:16px;height:2px;background:var(--pink);margin-right:10px;vertical-align:5px}
+.hero h1{font-size:clamp(58px,9.4vw,150px);margin:18px 0 22px;transform:skewX(-10deg);transform-origin:left bottom;text-shadow:5px 5px 0 var(--pink)}
+.hero h1 b{display:block;color:var(--cyan);text-shadow:5px 5px 0 #2b0f4a}
+.hero p{max-width:46ch;color:#c6cdee;font-size:clamp(17px,1.5vw,20px);margin:0 0 30px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+
+/* Drehzahlmesser mit Öffnungsstatus */
+.tach{position:relative;width:min(440px,86vw);justify-self:center;aspect-ratio:1}
+.tach svg{width:100%;height:100%;overflow:visible}
+.tach .ticks text{font:700 20px var(--cond);fill:var(--mute)}
+.tach .needle{transform-origin:200px 200px;transform:rotate(-120deg);transition:transform 2.2s cubic-bezier(.2,1.4,.3,1)}
+.tach.go .needle{transform:rotate(var(--deg,95deg))}
+.tach .read{position:absolute;inset:50% 0 auto;translate:0 16%;text-align:center}
+.tach .read strong{display:block;font:900 clamp(30px,4vw,42px)/1 var(--cond);text-transform:uppercase;color:var(--open)}
+.tach .read strong.closed{color:var(--pink)}
+.tach .read span{font:600 14px var(--cond);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+
+section{padding:clamp(80px,10vw,140px) 0;position:relative}
+.sec-h{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:40px}
+.sec-h h2{font-size:clamp(46px,6.6vw,96px);transform:skewX(-10deg);transform-origin:left bottom}
+.sec-h h2 em{font-style:normal;color:var(--pink)}
+.sec-h p{color:var(--mute);margin:0;max-width:44ch}
+
+/* Modus wählen (Tabs) */
+.modes{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.mode{all:unset;cursor:pointer;position:relative;padding:22px 22px 20px;background:var(--panel);clip-path:var(--cut);box-shadow:inset 0 0 0 1px var(--line);transition:background .25s}
+.mode h3{font-size:clamp(28px,4vw,52px);transform:skewX(-10deg);transform-origin:left}
+.mode small{display:block;color:var(--mute);font-size:15px;margin-top:8px}
+.mode[aria-selected="true"]{background:linear-gradient(100deg,#ff2e9333,#22e4ff1a);box-shadow:inset 0 0 0 2px var(--cyan)}
+.mode[aria-selected="true"] h3{color:var(--cyan)}
+.mode:focus-visible{outline:2px solid var(--yellow);outline-offset:4px}
+.panel{margin-top:12px;background:var(--panel);clip-path:var(--cut);box-shadow:inset 0 0 0 1px var(--line);padding:clamp(24px,3vw,40px);display:grid;gap:32px}
+@media(min-width:900px){.panel{grid-template-columns:1fr 1fr}}
+.panel[hidden]{display:none}
+.panel p{color:#c6cdee;margin:0 0 24px}
+.stats{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.stats li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px dashed var(--line);font:600 17px var(--sans)}
+.stats li span:last-child{font:700 14px var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);text-align:right}
+
+/* Garage: Teile wählen, Auto zeigt die Stelle */
+.garage{display:grid;gap:24px;align-items:center}
+@media(min-width:960px){.garage{grid-template-columns:1fr 1.4fr}}
+.parts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.parts button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:16px 18px;background:var(--panel);clip-path:var(--cut);box-shadow:inset 0 0 0 1px var(--line);transition:background .2s}
+.parts b{font:800 24px/1 var(--cond);text-transform:uppercase;letter-spacing:.04em}
+.parts small{grid-column:1;color:var(--mute);font-size:15px}
+.parts i{grid-row:1/3;grid-column:2;align-self:center;font:700 13px var(--cond);font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.parts button[aria-pressed="true"]{background:var(--panel-2);box-shadow:inset 3px 0 0 var(--yellow),inset 0 0 0 1px var(--line)}
+.parts button[aria-pressed="true"] i{color:var(--yellow)}
+.parts button:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.bay{position:relative;aspect-ratio:16/9;background:radial-gradient(60% 40% at 50% 80%,#22e4ff1f,transparent 70%),linear-gradient(#0a0c18 0 74%,#0e1124 74%);clip-path:var(--cut);box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center}
+.bay svg{width:88%;overflow:visible;translate:0 10%}
+.bay .z{fill:none;stroke:#3a4472;stroke-width:2.5;transition:stroke .3s,filter .3s}
+.bay[data-on="fahrwerk"] .z-fahrwerk,.bay[data-on="software"] .z-software,.bay[data-on="auspuff"] .z-auspuff,.bay[data-on="optik"] .z-optik{stroke:var(--yellow);filter:drop-shadow(0 0 6px #ffd60a99)}
+.bay .z-body{stroke:var(--cyan)}
+.bay .lbl{position:absolute;left:16px;top:14px;font:700 14px var(--cond);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.bay .lbl b{color:var(--yellow)}
+.bay .ph{position:absolute;right:14px;bottom:12px;font-size:13px;color:var(--mute)}
+
+/* Fahrer-Feedback */
+.lb{display:grid;gap:10px}
+.lb-row{display:grid;gap:8px 24px;padding:22px 24px;background:var(--panel);clip-path:var(--cut);box-shadow:inset 0 0 0 1px var(--line)}
+@media(min-width:900px){.lb-row{grid-template-columns:200px 1fr}}
+.lb-row b{font:800 22px/1.1 var(--cond);text-transform:uppercase;letter-spacing:.04em;color:var(--cyan)}
+.lb-row p{margin:0;color:#d4daf5}
+.stars{display:inline-flex;gap:3px;margin-top:6px}.stars svg{width:16px;height:16px;fill:var(--yellow)}
+.score{display:flex;align-items:baseline;gap:14px}
+.score b{font:900 clamp(64px,8vw,104px)/.8 var(--cond);color:var(--yellow);transform:skewX(-10deg)}
+.score span{color:var(--mute);font:600 16px var(--cond);letter-spacing:.14em;text-transform:uppercase}
+.legal{font-size:13px;color:var(--mute);margin-top:24px}
+
+/* Ziel */
+.goal{display:grid;gap:12px}
+@media(min-width:960px){.goal{grid-template-columns:1.1fr 1fr}}
+.goal .box{background:var(--panel);clip-path:var(--cut);box-shadow:inset 0 0 0 1px var(--line);padding:clamp(24px,3vw,40px)}
+.goal address{font:800 clamp(32px,3.6vw,52px)/1 var(--cond);font-style:normal;text-transform:uppercase;margin:0 0 8px}
+.goal .city{color:var(--mute);margin:0 0 28px}
+.mini{position:relative;min-height:300px;background:
+  radial-gradient(circle at 58% 46%,#22e4ff33 0 30px,transparent 31px),
+  linear-gradient(118deg,transparent 46%,var(--pink) 46% 47.4%,transparent 47.4%),
+  repeating-linear-gradient(90deg,transparent 0 46px,#232a4d 46px 47px),repeating-linear-gradient(0deg,transparent 0 46px,#232a4d 46px 47px),var(--panel)}
+.mini .dot{position:absolute;left:58%;top:46%;width:16px;height:16px;translate:-50% -50%;background:var(--cyan);rotate:45deg}
+.mini .lbl{position:absolute;left:58%;top:46%;translate:20px -50%;font:800 16px var(--cond);letter-spacing:.14em;text-transform:uppercase}
+.mini .a8{position:absolute;left:18px;bottom:16px;font:800 15px var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--pink)}
+.hours{list-style:none;margin:0 0 28px;padding:0;font-variant-numeric:tabular-nums}
+.hours li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line)}
+.hours li.today{color:var(--yellow);font-weight:600}
+
+footer.site{padding:40px 0 110px;color:var(--mute);font-size:15px;border-top:1px solid var(--line)}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between}
+footer.site nav{display:flex;gap:22px}footer.site a{text-decoration:none}footer.site a:hover{color:var(--cyan)}
+
+.dock{position:fixed;inset:auto 12px 12px;z-index:30;display:grid;grid-template-columns:1.3fr 1fr;gap:6px;translate:0 140%;transition:translate .45s var(--ease)}
+.dock.show{translate:0 0}
+@media(min-width:960px){.dock{display:none}}
+
+[data-reveal]{opacity:0;translate:-40px 0;transition:opacity .7s var(--ease),translate .7s var(--ease)}
+[data-reveal].in{opacity:1;translate:0 0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#">AZL Kubukcu<span class="slant">CK Performance</span></a>
+    <nav aria-label="Hauptnavigation"><a href="#modus">Leistungen</a><a href="#garage">Tuning</a><a href="#feedback">Bewertungen</a><a href="#ziel">Anfahrt</a></nav>
+    <a class="btn go" data-tel href="#">Anrufen</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <canvas id="streaks" aria-hidden="true"></canvas>
+  <div class="road" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <div class="tagline"><span>Werkstatt</span><span>Tuning</span><span>Laichingen · A8</span></div>
+      <h1>Zurück auf die Straße. <b>Oder schneller drauf.</b></h1>
+      <p>Panne auf der A8? AZL Kubukcu bringt dich wieder ins Rollen. Du willst mehr? CK Performance baut Fahrwerk, Software und Auspuff, so wie du es willst.</p>
+      <div class="ctas" data-cta>
+        <a class="btn go" data-tel href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>07333 5017</a>
+        <a class="btn alt" data-wa href="#">WhatsApp</a>
+      </div>
+    </div>
+    <div class="tach" id="tach" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <circle cx="200" cy="200" r="186" fill="#0c0f1d" stroke="#232a4d" stroke-width="2"/>
+        <path d="M200 200 m-160.9 93 A186 186 0 1 1 360.9 293" fill="none" stroke="#232a4d" stroke-width="10" transform="scale(.93) translate(15 15)"/>
+        <path id="red" fill="none" stroke="#ff2e93" stroke-width="12" stroke-linecap="butt"/>
+        <g class="ticks" id="ticks"></g>
+        <g class="needle"><path d="M196 206 L200 46 L204 206 Z" fill="#ffd60a"/><circle cx="200" cy="200" r="14" fill="#ffd60a"/><circle cx="200" cy="200" r="6" fill="#05060c"/></g>
+      </svg>
+      <div class="read"><strong data-status data-short id="tachStatus"><span data-status-text>…</span></strong><span>Öffnungszeit</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="modus">
+  <div class="wrap">
+    <div class="sec-h" data-reveal><h2>Modus <em>wählen</em></h2><p>Zwei Bereiche, eine Halle, ein Team aus Vater und Sohn.</p></div>
+    <div class="modes" role="tablist" aria-label="Bereich">
+      <button class="mode" role="tab" id="t-w" aria-controls="p-w" aria-selected="true"><h3>Werkstatt</h3><small>Panne, Diagnose, Reparatur</small></button>
+      <button class="mode" role="tab" id="t-t" aria-controls="p-t" aria-selected="false" tabindex="-1"><h3>Tuning</h3><small>CK Performance</small></button>
+    </div>
+    <div class="panel" role="tabpanel" id="p-w" aria-labelledby="t-w">
+      <div><p>Viele unserer Kunden sind auf der Durchreise auf der A8 liegen geblieben und bei uns gelandet. Wir finden den Fehler und kümmern uns um Teile.</p><a class="btn go" data-tel href="#">Werkstatt anrufen</a></div>
+      <ul class="stats"><li><span>Diagnose und Fehlersuche</span><span>auch Software</span></li><li><span>Reparaturen</span><span>Lichtmaschine, Lenkung</span></li><li><span>Kundendienst und Bremsen</span><span>alle Marken</span></li><li><span>Reifen und Ersatzteile</span><span>schnell besorgt</span></li></ul>
+    </div>
+    <div class="panel" role="tabpanel" id="p-t" aria-labelledby="t-t" hidden>
+      <div><p>Tieferlegen, abstimmen, verbreitern. Schick uns ein Foto deines Autos per WhatsApp und sag uns, was du vorhast.</p><a class="btn go" data-wa href="#">Anfrage per WhatsApp</a></div>
+      <ul class="stats"><li><span>Fahrwerke</span><span>KW und Null-Bar Händler</span></li><li><span>Software-Tuning</span><span>nach Wunsch</span></li><li><span>Auspuffanlagen</span><span>Sound und Optik</span></li><li><span>Optik und Aufbereitung</span><span>Maxton, Sternenhimmel</span></li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="garage" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-h" data-reveal><h2>Deine <em>Garage</em></h2><p>Wähle ein Upgrade und sieh, wo wir am Auto ansetzen.</p></div>
+    <div class="garage">
+      <ul class="parts" id="parts">
+        <li><button aria-pressed="true" data-part="fahrwerk"><b>Fahrwerk</b><small>KW Gewinde, Null-Bar Luft</small><i>Händler</i></button></li>
+        <li><button aria-pressed="false" data-part="software"><b>Software</b><small>Abstimmung nach Wunsch</small><i>Tuning</i></button></li>
+        <li><button aria-pressed="false" data-part="auspuff"><b>Auspuff</b><small>Sound und Optik</small><i>Anlage</i></button></li>
+        <li><button aria-pressed="false" data-part="optik"><b>Optik</b><small>Verbreiterung, Maxton Design</small><i>Body</i></button></li>
+      </ul>
+      <div class="bay" id="bay" data-on="fahrwerk">
+        <span class="lbl">Upgrade: <b id="bayName">Fahrwerk</b></span>
+        <svg viewBox="0 0 400 150" role="img" aria-label="Auto in Seitenansicht mit markierter Stelle">
+          <path class="z z-body z-optik" d="M16 104c0-12 7-19 24-21l70-8c22-20 52-34 92-35h44c28 0 54 14 74 33l44 6c16 2 24 10 24 22v9H16z"/>
+          <path class="z z-body" d="M126 76c18-16 42-25 74-26h8v26zm92-26h30c22 0 40 9 56 26h-86z"/>
+          <g class="z z-fahrwerk"><circle cx="96" cy="110" r="25"/><circle cx="312" cy="110" r="25"/><circle cx="96" cy="110" r="12"/><circle cx="312" cy="110" r="12"/><path d="M96 85v-14M312 85v-14"/></g>
+          <path class="z z-software" d="M332 66h30v18h-30zM338 66v-6M346 66v-6M354 66v-6M338 84v6M346 84v6M354 84v6"/>
+          <path class="z z-auspuff" d="M2 108h22M2 114h22"/>
+          <path class="z z-optik" d="M58 83c8-10 66-10 76 0M272 83c8-10 66-10 76 0"/>
+          <path d="M-20 138h440" stroke="#232a4d" stroke-width="2"/>
+        </svg>
+        <span class="ph">Projektfotos folgen</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="feedback" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-h" data-reveal><h2>Fahrer-<em>Feedback</em></h2><div class="score"><b>4,9</b><span>215 Bewertungen bei Google</span></div></div>
+    <div class="lb" id="lb"></div>
+    <p class="legal">Auswahl echter Google-Rezensionen, gekürzt. Rezensionen werden von Google nicht auf Echtheit geprüft. Stand: 09.12.2026.</p>
+  </div>
+</section>
+
+<section id="ziel" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-h" data-reveal><h2>Ziel <em>setzen</em></h2></div>
+    <div class="goal">
+      <div class="box mini" role="img" aria-label="Minikarte Laichingen, Platzhalter"><i class="dot"></i><span class="lbl">AZL Kubukcu</span><span class="a8">A8</span></div>
+      <div class="box">
+        <address>Gottlieb-Daimler-Str. 16</address>
+        <p class="city">89150 Laichingen · barrierefreier Eingang und Parkplatz</p>
+        <ul class="hours" data-hours></ul>
+        <div class="ctas"><a class="btn go" data-route href="#">Route starten</a><a class="btn alt" data-tel href="#">Anrufen</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>Automobile AZL Kubukcu · Inh. Halil Kubukcu · info@azlkubukcu.de</span>
+    <nav><a href="#">Impressum</a><a href="#">Datenschutz</a><a href="https://www.instagram.com/_ck.performance_/" target="_blank" rel="noopener noreferrer">Instagram</a></nav>
+  </div>
+</footer>
+
+<div class="dock" data-dock><a class="btn go" data-tel href="#">Anrufen</a><a class="btn alt" data-wa href="#">WhatsApp</a></div>
+
+<script src="shared.js"></script>
+<script>
+const { reduce } = AZL.boot();
+const star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7 .7-5.3 4.8 1.5 7L12 17.5 5.8 21l1.5-7L2 9.3l7-.7z"/></svg>';
+document.getElementById('lb').innerHTML = AZL.REVIEWS.map(r => `<div class="lb-row"><div><b>${r.n}</b><br><span class="stars">${star.repeat(5)}</span></div><p>„${r.q}“</p></div>`).join('');
+
+// Drehzahlmesser: Skala 0–8, Nadel zeigt offen (hoch) oder zu (Leerlauf)
+const ticks = document.getElementById('ticks'), pt = (a, r) => [200 + r * Math.sin(a * Math.PI / 180), 200 - r * Math.cos(a * Math.PI / 180)];
+for (let i = 0; i <= 8; i++) { const a = -120 + i * 30, [x1, y1] = pt(a, 168), [x2, y2] = pt(a, 150), [tx, ty] = pt(a, 128); ticks.insertAdjacentHTML('beforeend', `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${i >= 7 ? '#ff2e93' : '#9aa3c7'}" stroke-width="4"/><text x="${tx}" y="${ty + 7}" text-anchor="middle">${i}</text>`); }
+const [rx1, ry1] = pt(90, 172), [rx2, ry2] = pt(120, 172);
+document.getElementById('red').setAttribute('d', `M${rx1} ${ry1} A172 172 0 0 1 ${rx2} ${ry2}`);
+const tach = document.getElementById('tach');
+tach.style.setProperty('--deg', AZL.status().open ? '96deg' : '-100deg');
+document.getElementById('tachStatus').classList.toggle('closed', !AZL.status().open);
+requestAnimationFrame(() => setTimeout(() => tach.classList.add('go'), 300));
+
+// Tabs mit Pfeiltasten
+const tabs = [...document.querySelectorAll('[role=tab]')];
+const pick = t => tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+tabs.forEach((t, i) => { t.addEventListener('click', () => pick(t)); t.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; pick(n); n.focus(); } }); });
+
+// Garage
+const bay = document.getElementById('bay'), bayName = document.getElementById('bayName'), parts = [...document.querySelectorAll('#parts button')];
+parts.forEach(b => { const on = () => { parts.forEach(x => x.setAttribute('aria-pressed', x === b)); bay.dataset.on = b.dataset.part; bayName.textContent = b.querySelector('b').textContent; }; b.addEventListener('click', on); b.addEventListener('mouseenter', on); });
+
+// Fahrtstreifen im Hero
+const cv = document.getElementById('streaks'), cx = cv.getContext('2d');
+let W, H, lines = [];
+const size = () => { const d = Math.min(devicePixelRatio, 2); W = cv.width = cv.offsetWidth * d; H = cv.height = cv.offsetHeight * d; lines = Array.from({ length: 70 }, () => ({ x: Math.random() * W, y: Math.random() * H * .8, l: 40 + Math.random() * 220, v: 6 + Math.random() * 22, c: Math.random() < .5 ? '34,228,255' : '255,46,147', a: .08 + Math.random() * .35 })); };
+const draw = () => { cx.clearRect(0, 0, W, H); for (const s of lines) { cx.strokeStyle = `rgba(${s.c},${s.a})`; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(s.x, s.y); cx.lineTo(s.x + s.l, s.y); cx.stroke(); if (!reduce) { s.x -= s.v; if (s.x + s.l < 0) { s.x = W; s.y = Math.random() * H * .8; } } } if (!reduce) requestAnimationFrame(draw); };
+size(); draw(); addEventListener('resize', size);
+</script>
+</body>
+</html>

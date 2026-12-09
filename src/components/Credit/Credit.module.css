@@ -1,0 +1,96 @@
+/* Credit-Leiste unter dem Footer – Farben von golightning.ai */
+.bar {
+  --ls-bg: #07060b;
+  --ls-ink: #f4f1fa;
+  --ls-ink-2: #bdb6cc;
+  --ls-violet: #a77bff;
+  --ls-violet-hi: #bb98ff;
+  --ls-ease: cubic-bezier(.16, 1, .3, 1);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-top: 1px solid rgba(244, 241, 250, .08);
+  background: var(--ls-bg);
+  color: var(--ls-ink-2);
+  font: 500 13px/1.4 var(--sans);
+  letter-spacing: .01em;
+  /* Handy: unten Platz für die Anrufleiste (vorher am Footer) */
+  padding-bottom: calc(110px + env(safe-area-inset-bottom));
+}
+@media (min-width: 700px) { .bar { padding-bottom: 0; } }
+.bar p { margin: 0; }
+.bar a { color: var(--ls-ink); text-decoration: none; font-weight: 700; white-space: nowrap; }
+.bar a:focus-visible { outline: 2px solid var(--ls-violet); outline-offset: 4px; border-radius: 999px; }
+
+/* ───────── Desktop: Gewitter ───────── */
+.storm { transition: background-color .15s; }
+.storm[data-hot] { background-color: #0d0918; }
+.canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; mix-blend-mode: screen; }
+.stormRow { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 9px; min-height: 58px; padding: 12px 16px; text-align: center; }
+.src { display: inline-flex; flex: none; }
+.stormBolt { width: 13px; height: 27px; transition: filter .1s; }
+.storm[data-hot] .stormBolt { filter: drop-shadow(0 0 8px #bb98ff) brightness(1.5); }
+/* Name als Pille mit Pfeil, damit er als Link erkennbar ist */
+.pill {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 6px 12px 6px 14px; border-radius: 999px;
+  border: 1px solid rgba(167, 123, 255, .5); background: rgba(108, 42, 214, .16);
+  box-shadow: inset 0 0 12px rgba(167, 123, 255, .12);
+  transition: color .1s, text-shadow .1s, border-color .2s, background-color .2s, box-shadow .2s;
+}
+.pillArrow { width: 12px; height: 12px; color: var(--ls-violet-hi); transition: transform .3s var(--ls-ease); }
+.pill:hover .pillArrow, .pill:focus-visible .pillArrow { transform: translate(2px, -2px); }
+.storm[data-hot] .pill {
+  color: #fff; text-shadow: 0 0 12px #a77bff, 0 0 2px #fff; border-color: #bb98ff; background: rgba(108, 42, 214, .3);
+  box-shadow: 0 0 18px -2px rgba(167, 123, 255, .7), inset 0 0 12px rgba(187, 152, 255, .25);
+}
+.pill:hover { border-color: #d6c2ff; background: rgba(108, 42, 214, .42); }
+
+/* ───────── Touch: Blitzschlag beim Reinscrollen ───────── */
+.strike::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(60% 140% at 50% 30%, rgba(167, 123, 255, .42), transparent 70%);
+  opacity: 0;
+}
+.strikeRow { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px; min-height: 52px; padding: 12px 16px; text-align: center; }
+.strikeBolt { width: 12px; height: 25px; flex: none; animation: idle 6s infinite; }
+.zigLink { position: relative; display: inline-flex; align-items: center; gap: 3px; padding: 6px 0 8px; transition: color .25s; }
+/* unsichtbar vergrößerte Tippfläche (mind. 44 px hoch) */
+.zigLink::before { content: ''; position: absolute; inset: -6px -8px; }
+.zigArrow { width: 11px; height: 11px; color: var(--ls-violet); transition: transform .3s var(--ls-ease); }
+.zig { position: absolute; left: 0; bottom: 1px; width: 100%; height: 8px; overflow: visible; }
+.zig path {
+  fill: none; stroke: var(--ls-violet); stroke-width: 2; stroke-linejoin: bevel; vector-effect: non-scaling-stroke;
+  stroke-dasharray: 260; stroke-dashoffset: 260; transition: stroke-dashoffset .5s var(--ls-ease);
+  filter: drop-shadow(0 0 3px rgba(167, 123, 255, .9));
+}
+.strike[data-live] .zig path { stroke-dashoffset: 0; }
+.strike[data-live] .zigLink { color: var(--ls-violet-hi); }
+.strike[data-live] .zigArrow { transform: translate(1px, -1px); }
+/* jeder Einschlag (data-strike, wiederholt solange im Bild): Blitz zuckt, Fläche flackert, Linie zeichnet sich neu */
+.strike[data-strike] .strikeBolt { animation: jolt 1.3s steps(1) both; }
+.strike[data-strike]::before { animation: flash 1.6s ease-out both; }
+.strike[data-strike] .zig path { animation: draw 1.1s var(--ls-ease) .15s both; }
+@keyframes draw { from { stroke-dashoffset: 260; } }
+@keyframes idle {
+  0%, 92%, 100% { opacity: 1; filter: none; }
+  93% { opacity: .35; } 94% { opacity: 1; filter: drop-shadow(0 0 6px #a77bff); } 95% { opacity: .5; } 96% { opacity: 1; }
+}
+@keyframes jolt {
+  0% { transform: none; }
+  6% { transform: translate(-2px, 1px) rotate(-12deg) scale(1.25); filter: drop-shadow(0 0 10px #a77bff) brightness(1.6); }
+  14% { transform: translate(2px, -1px) rotate(8deg) scale(1.15); filter: drop-shadow(0 0 4px #a77bff); }
+  22% { transform: translate(-1px, 0) rotate(-4deg) scale(1.2); filter: drop-shadow(0 0 12px #bb98ff) brightness(1.4); }
+  32% { transform: scale(1.1); filter: drop-shadow(0 0 6px #a77bff); }
+  44% { transform: translate(1px, 0) rotate(6deg) scale(1.22); filter: drop-shadow(0 0 12px #bb98ff) brightness(1.5); }
+  54% { transform: rotate(-3deg) scale(1.12); filter: drop-shadow(0 0 5px #a77bff); }
+  70%, 100% { transform: scale(1.05); filter: drop-shadow(0 0 4px #a77bff); }
+}
+@keyframes flash {
+  0% { opacity: 0; } 6% { opacity: 1; } 12% { opacity: .2; } 18% { opacity: .85; } 28% { opacity: .1; }
+  40% { opacity: .7; } 48% { opacity: .25; } 100% { opacity: 0; }
+}
+
+/* weniger Bewegung: Endzustände bleiben (Linie, Farbe), nur ohne Animation */
+@media (prefers-reduced-motion: reduce) {
+  .bar *, .bar::before, .bar *::before { animation: none !important; transition: none !important; }
+}
